@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101828">
+    <meta name="description" content="ITUNz Calendar - Plan Your Time. Own Your Future.">
+
+    <title>ITUNz Calendar | ITUNz Labs</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">I</div>
+            <div>
+                <h2>ITUNz</h2>
+                <span>CALENDAR</span>
+            </div>
+        </div>
+
+        <button class="add-event-btn" id="addEventBtn">
+            + Create Event
+        </button>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-page="calendar">▦ Calendar</button>
+            <button class="nav-link" data-page="upcoming">◷ Upcoming Events</button>
+            <button class="nav-link" data-page="today">◎ Today</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-link" id="themeBtn">◐ Change Theme</button>
+            <button class="nav-link" id="settingsBtn">⚙ Settings</button>
+        </div>
+
+        <div class="sidebar-footer">
+            <strong>ITUNz Labs</strong>
+            <span>Plan Your Time. Own Your Future.</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1 id="pageTitle">My Calendar</h1>
+                <p id="currentDateLabel">Manage your time effectively.</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search events..."
+                >
+
+                <button id="mobileThemeBtn">◐</button>
+
+            </div>
+
+        </header>
+
+
+        <!-- CALENDAR SECTION -->
+        <section id="calendarPage" class="page active-page">
+
+            <div class="calendar-toolbar">
+
+                <div class="date-navigation">
+
+                    <button id="todayBtn">Today</button>
+
+                    <button id="prevBtn">‹</button>
+
+                    <button id="nextBtn">›</button>
+
+                    <h2 id="calendarTitle">December 2026</h2>
+
+                </div>
+
+
+                <div class="view-selector">
+
+                    <button class="view-btn active" data-view="month">Month</button>
+
+                    <button class="view-btn" data-view="week">Week</button>
+
+                    <button class="view-btn" data-view="day">Day</button>
+
+                    <button class="view-btn" data-view="year">Year</button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CALENDAR GRID -->
+            <div class="calendar-card">
+
+                <div class="calendar-weekdays">
+
+                    <div>Sun</div>
+                    <div>Mon</div>
+                    <div>Tue</div>
+                    <div>Wed</div>
+                    <div>Thu</div>
+                    <div>Fri</div>
+                    <div>Sat</div>
+
+                </div>
+
+                <div id="calendarGrid" class="calendar-grid"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- UPCOMING EVENTS -->
+        <section id="upcomingPage" class="page">
+
+            <div class="section-heading">
+                <h2>Upcoming Events</h2>
+                <p>Your upcoming schedule.</p>
+            </div>
+
+            <div id="upcomingEvents" class="events-list"></div>
+
+        </section>
+
+
+        <!-- TODAY PAGE -->
+        <section id="todayPage" class="page">
+
+            <div class="section-heading">
+                <h2>Today's Schedule</h2>
+                <p>Everything happening today.</p>
+            </div>
+
+            <div id="todayEvents" class="events-list"></div>
+
+        </section>
+
+
+        <!-- SETTINGS PAGE -->
+        <section id="settingsPage" class="page">
+
+            <div class="section-heading">
+                <h2>Settings</h2>
+                <p>Personalise your calendar.</p>
+            </div>
+
+            <div class="settings-card">
+
+                <h3>Appearance</h3>
+
+                <button id="settingsThemeBtn">
+                    Switch Light / Dark Theme
+                </button>
+
+                <h3>Data Management</h3>
+
+                <button id="exportBtn">Export Events</button>
+
+                <button id="importBtn">Import Events</button>
+
+                <input type="file" id="importFile" accept=".json" hidden>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- EVENT MODAL -->
+<div id="eventModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">Create New Event</h2>
+
+            <button id="closeModalBtn">×</button>
+
+        </div>
+
+
+        <form id="eventForm">
+
+            <input type="hidden" id="eventId">
+
+            <label for="eventName">Event Title</label>
+            <input type="text" id="eventName" required
+                placeholder="Enter event title">
+
+            <label for="eventDescription">Description</label>
+            <textarea id="eventDescription"
+                placeholder="Event details..."></textarea>
+
+            <label for="eventDate">Date</label>
+            <input type="date" id="eventDate" required>
+
+            <div class="form-row">
+
+                <div>
+                    <label for="startTime">Start Time</label>
+                    <input type="time" id="startTime">
+                </div>
+
+                <div>
+                    <label for="endTime">End Time</label>
+                    <input type="time" id="endTime">
+                </div>
+
+            </div>
+
+            <label for="eventCategory">Category</label>
+
+            <select id="eventCategory">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Education">Education</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label class="reminder-option">
+                <input type="checkbox" id="eventReminder">
+                Enable reminder
+            </label>
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancelBtn">Cancel</button>
+
+                <button type="submit" id="saveEventBtn">
+                    Save Event
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- EVENT DETAILS MODAL -->
+<div id="detailsModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Event Details</h2>
+            <button id="closeDetailsBtn">×</button>
+        </div>
+
+        <div id="eventDetails"></div>
+
+        <div class="modal-actions">
+            <button id="editEventBtn">Edit</button>
+            <button id="deleteEventBtn">Delete</button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
